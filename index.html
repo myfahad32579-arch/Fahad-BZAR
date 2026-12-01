@@ -1,416 +1,426 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAHAD BAZAR - বিশ্বস্ত গেম শপ</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Hind Siliguri', sans-serif;
-        }
-        body {
-            background-color: #f4f6f9;
-            color: #1f2937;
-            padding-bottom: 40px;
-        }
-        /* Header */
-        header {
-            background: #ffffff;
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .logo-box {
-            width: 38px;
-            height: 38px;
-            background: #ff5722;
-            color: white;
-            font-weight: 700;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-        }
-        .brand-text h1 {
-            font-size: 16px;
-            font-weight: 700;
-            color: #ff5722;
-            line-height: 1.1;
-        }
-        .brand-text p {
-            font-size: 11px;
-            color: #6b7280;
-        }
-        .auth-btns {
-            display: flex;
-            gap: 8px;
-        }
-        .btn-reg {
-            padding: 6px 12px;
-            border: 1px solid #d1d5db;
-            background: #fff;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .btn-login {
-            padding: 6px 14px;
-            border: none;
-            background: #111827;
-            color: #fff;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAHAD BAZAR - বিশ্বস্ত গেম শপ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+    }
+    body {
+      background-color: #f4f6f9;
+      color: #1f2937;
+      padding-bottom: 40px;
+    }
+    /* Header */
+    header {
+      background: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      background: #ff5722;
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+    .brand-info h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.1;
+    }
+    .brand-info span {
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .auth-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-reg {
+      padding: 6px 12px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-log {
+      padding: 6px 14px;
+      border: none;
+      background: #111827;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-        /* Container */
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 14px;
-        }
+    /* Container */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px;
+    }
 
-        /* Notice Bar */
-        .notice-box {
-            background: #2563eb;
-            color: #ffffff;
-            padding: 12px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            line-height: 1.4;
-            margin-bottom: 14px;
-            position: relative;
-        }
+    /* Notice Bar */
+    .notice-box {
+      background: #2563eb;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
 
-        /* Hero Banner */
-        .banner {
-            background: linear-gradient(135deg, #2563eb, #1e1b4b);
-            color: #ffffff;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 18px;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-        }
-        .banner h2 {
-            color: #facc15;
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-        .banner p {
-            font-size: 13px;
-            color: #e5e7eb;
-        }
+    /* Hero Banner */
+    .banner {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+    .banner h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 6px;
+    }
+    .banner p {
+      font-size: 13px;
+      color: #e0f2fe;
+    }
 
-        /* Section Title */
-        .section-title {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: #111827;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+    /* Card Box */
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 12px;
+    }
 
-        /* Card Box */
-        .card {
-            background: #ffffff;
-            padding: 16px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            margin-bottom: 16px;
-        }
+    /* Input */
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .input-group input:focus {
+      border-color: #2563eb;
+    }
 
-        /* UID Input */
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .input-group label {
-            font-size: 14px;
-            font-weight: 600;
-        }
-        .input-group input {
-            padding: 11px 14px;
-            border: 1.5px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 15px;
-            outline: none;
-            transition: border 0.2s;
-        }
-        .input-group input:focus {
-            border-color: #2563eb;
-        }
+    /* Diamond Grid */
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .pack-item {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #fff;
+    }
+    .pack-item.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .pack-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 4px;
+    }
+    .pack-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ea580c;
+    }
 
-        /* Diamond Grid */
-        .diamond-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-        .pack-item {
-            border: 1.5px solid #e5e7eb;
-            border-radius: 10px;
-            padding: 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: #f9fafb;
-        }
-        .pack-item.active {
-            border-color: #2563eb;
-            background: #eff6ff;
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
-        }
-        .pack-name {
-            font-size: 14px;
-            font-weight: 700;
-            color: #1f2937;
-        }
-        .pack-price {
-            font-size: 13px;
-            font-weight: 600;
-            color: #ff5722;
-            margin-top: 4px;
-        }
+    /* Payment Grid */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pay-item {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .pay-item.bkash.active {
+      border-color: #e2136e;
+      background: #fdf2f8;
+      color: #e2136e;
+    }
+    .pay-item.nagad.active {
+      border-color: #f6921e;
+      background: #fff7ed;
+      color: #ea580c;
+    }
+    .pay-info {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .copy-btn {
+      background: #e2e8f0;
+      border: none;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 6px;
+    }
 
-        /* Payment Methods */
-        .payment-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        .pay-item {
-            border: 1.5px solid #e5e7eb;
-            border-radius: 10px;
-            padding: 10px;
-            text-align: center;
-            font-weight: 700;
-            font-size: 15px;
-            cursor: pointer;
-        }
-        .pay-item.bkash.active {
-            border-color: #e2136e;
-            background: #fdf2f8;
-            color: #e2136e;
-        }
-        .pay-item.nagad.active {
-            border-color: #f6921e;
-            background: #fff7ed;
-            color: #ea580c;
-        }
-        .pay-info {
-            background: #f3f4f6;
-            padding: 10px;
-            border-radius: 8px;
-            font-size: 13px;
-            margin-bottom: 12px;
-            display: none;
-        }
+    /* Order Button */
+    .order-btn {
+      width: 100%;
+      padding: 14px;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .order-btn:active {
+      background: #1e40af;
+    }
 
-        /* Order Button */
-        .order-btn {
-            width: 100%;
-            padding: 13px;
-            background: #2563eb;
-            color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
-        }
-        .order-btn:active {
-            transform: scale(0.98);
-        }
-
-        /* Support Links */
-        .support-box {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .support-btn {
-            flex: 1;
-            text-align: center;
-            padding: 10px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: #fff;
-            font-weight: 600;
-            font-size: 14px;
-        }
-        .wa-btn { background: #16a34a; }
-        .tg-btn { background: #0284c7; }
-    </style>
+    /* Social Support Buttons */
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sup-btn {
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .wa-btn {
+      background: #16a34a;
+    }
+    .tg-btn {
+      background: #0284c7;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="brand">
-            <div class="logo-box">F</div>
-            <div class="brand-text">
-                <h1>FAHAD BAZAR</h1>
-                <p>বিশ্বস্ত গেম শপ</p>
-            </div>
-        </div>
-        <div class="auth-btns">
-            <button class="btn-reg" onclick="alert('রেজিস্ট্রেশন শীঘ্রই আসছে!')">Register</button>
-            <button class="btn-login" onclick="alert('লগইন শীঘ্রই আসছে!')">Login</button>
-        </div>
-    </header>
+  <header>
+    <div class="brand">
+      <div class="logo-box">F</div>
+      <div class="brand-info">
+        <h1>FAHAD BAZAR</h1>
+        <span>বিশ্বস্ত গেম শপ</span>
+      </div>
+    </div>
+    <div class="auth-btns">
+      <button class="btn-reg" onclick="alert('রেজিস্ট্রেশন শীঘ্রই আসছে!')">Register</button>
+      <button class="btn-log" onclick="alert('লগইন শীঘ্রই আসছে!')">Login</button>
+    </div>
+  </header>
 
-    <div class="container">
-        <div class="notice-box">
-            অটোমেটিক অর্ডার কমপ্লিট হবে ২-৫ মিনিটে। দিনরাত ২৪ ঘণ্টা যেকোনো সময় অর্ডার করতে পারবেন। যেকোনো সমস্যায় WhatsApp করুন।
-        </div>
-
-        <div class="banner">
-            <h2>ইউনিপিন ও UID দিয়ে সেকেন্ডেই ডায়মন্ড কিনুন নিজে নিজেই</h2>
-            <p>বাংলাদেশের সবচেয়ে দ্রুত এবং বিশ্বস্ত ফ্রি ফায়ার টপ-আপ প্ল্যাটফর্ম।</p>
-        </div>
-
-        <!-- Step 1: UID -->
-        <div class="card">
-            <div class="section-title">১. প্লেয়ার আইডি (UID) দিন</div>
-            <div class="input-group">
-                <input type="number" id="playerUid" placeholder="এখানে আপনার Free Fire UID লিখুন">
-            </div>
-        </div>
-
-        <!-- Step 2: Select Diamond -->
-        <div class="card">
-            <div class="section-title">২. ডায়মন্ড প্যাক সিলেক্ট করুন</div>
-            <div class="diamond-grid" id="packGrid">
-                <div class="pack-item" onclick="selectPack(this, '25 Diamond', 25)">
-                    <div class="pack-name">💎 25 Diamond</div>
-                    <div class="pack-price">৳ 25 টাকা</div>
-                </div>
-                <div class="pack-item" onclick="selectPack(this, '50 Diamond', 45)">
-                    <div class="pack-name">💎 50 Diamond</div>
-                    <div class="pack-price">৳ 45 টাকা</div>
-                </div>
-                <div class="pack-item" onclick="selectPack(this, '115 Diamond', 85)">
-                    <div class="pack-name">💎 115 Diamond</div>
-                    <div class="pack-price">৳ 85 টাকা</div>
-                </div>
-                <div class="pack-item" onclick="selectPack(this, '240 Diamond', 170)">
-                    <div class="pack-name">💎 240 Diamond</div>
-                    <div class="pack-price">৳ 170 টাকা</div>
-                </div>
-                <div class="pack-item" onclick="selectPack(this, '610 Diamond', 420)">
-                    <div class="pack-name">💎 610 Diamond</div>
-                    <div class="pack-price">৳ 420 টাকা</div>
-                </div>
-                <div class="pack-item" onclick="selectPack(this, 'Weekly Membership', 165)">
-                    <div class="pack-name">🎟️ Weekly</div>
-                    <div class="pack-price">৳ 165 টাকা</div>
-                </div>
-                <div class="pack-item" onclick="selectPack(this, 'Monthly Membership', 780)">
-                    <div class="pack-name">👑 Monthly</div>
-                    <div class="pack-price">৳ 780 টাকা</div>
-                </div>
-                <div class="pack-item" onclick="selectPack(this, 'Level Up Pass', 160)">
-                    <div class="pack-name">⚡ Level Up Pass</div>
-                    <div class="pack-price">৳ 160 টাকা</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Step 3: Payment -->
-        <div class="card">
-            <div class="section-title">৩. পেমেন্ট মেথড সিলেক্ট করুন</div>
-            <div class="payment-grid">
-                <div class="pay-item bkash" onclick="selectPay(this, 'bKash')">bKash</div>
-                <div class="pay-item nagad" onclick="selectPay(this, 'Nagad')">Nagad</div>
-            </div>
-            
-            <div class="pay-info" id="payInfo">
-                নিচের পার্সোনাল নম্বরে <b>Send Money</b> করে নিচে ট্রানজেকশন আইডি (TrxID) দিন:<br>
-                নম্বর: <b style="color:#2563eb; font-size:15px;">01XXXXXXXXX</b>
-            </div>
-
-            <div class="input-group" style="margin-bottom: 14px;">
-                <input type="text" id="trxId" placeholder="পেমেন্টের TrxID বা শেষ ৪ ডিজিট লিখুন">
-            </div>
-
-            <button class="order-btn" onclick="submitOrder()">এখনই অর্ডার করুন</button>
-        </div>
-
-        <!-- Support -->
-        <div class="support-box">
-            <a href="https://wa.me/8801XXXXXXXXX" target="_blank" class="support-btn wa-btn">WhatsApp সাপোর্ট</a>
-            <a href="https://t.me/username" target="_blank" class="support-btn tg-btn">Telegram চ্যানেল</a>
-        </div>
+  <div class="container">
+    <div class="notice-box">
+      অটোমেটিক অর্ডার কমপ্লিট হবে ২-৫ মিনিটের ভিতরে। ২৪ ঘণ্টা যেকোনো সময় অর্ডার করতে পারবেন। যেকোনো সমস্যায় WhatsApp করুন।
     </div>
 
-    <script>
-        let selectedPackName = '';
-        let selectedPackPrice = 0;
-        let selectedMethod = '';
+    <div class="banner">
+      <h2>ইউনিপিন ও UID দিয়ে সেকেন্ডেই ডায়মন্ড কিনুন নিজে নিজেই</h2>
+      <p>বাংলাদেশের সবচেয়ে দ্রুত এবং বিশ্বস্ত ফ্রি-ফায়ার টপ-আপ প্ল্যাটফর্ম।</p>
+    </div>
 
-        function selectPack(el, name, price) {
-            document.querySelectorAll('.pack-item').forEach(item => item.classList.remove('active'));
-            el.classList.add('active');
-            selectedPackName = name;
-            selectedPackPrice = price;
-        }
+    <!-- Step 1: Player UID -->
+    <div class="card">
+      <div class="section-title">১. প্লেয়ার আইডি (UID) দিন</div>
+      <div class="input-group">
+        <input type="number" id="playerUid" placeholder="এখানে আপনার Free Fire UID লিখুন">
+      </div>
+    </div>
 
-        function selectPay(el, method) {
-            document.querySelectorAll('.pay-item').forEach(item => item.classList.remove('active'));
-            el.classList.add('active');
-            selectedMethod = method;
-            document.getElementById('payInfo').style.display = 'block';
-        }
+    <!-- Step 2: Diamond Pack -->
+    <div class="card">
+      <div class="section-title">২. ডায়মন্ড প্যাক সিলেক্ট করুন</div>
+      <div class="pack-grid">
+        <div class="pack-item" onclick="selectPack(this, '25 Diamond', '25')">
+          <div class="pack-name">💎 25 Diamond</div>
+          <div class="pack-price">৳ 25 টাকা</div>
+        </div>
+        <div class="pack-item" onclick="selectPack(this, '50 Diamond', '45')">
+          <div class="pack-name">💎 50 Diamond</div>
+          <div class="pack-price">৳ 45 টাকা</div>
+        </div>
+        <div class="pack-item" onclick="selectPack(this, '115 Diamond', '85')">
+          <div class="pack-name">💎 115 Diamond</div>
+          <div class="pack-price">৳ 85 টাকা</div>
+        </div>
+        <div class="pack-item" onclick="selectPack(this, '240 Diamond', '170')">
+          <div class="pack-name">💎 240 Diamond</div>
+          <div class="pack-price">৳ 170 টাকা</div>
+        </div>
+        <div class="pack-item" onclick="selectPack(this, '610 Diamond', '420')">
+          <div class="pack-name">💎 610 Diamond</div>
+          <div class="pack-price">৳ 420 টাকা</div>
+        </div>
+        <div class="pack-item" onclick="selectPack(this, 'Weekly Membership', '165')">
+          <div class="pack-name">🎟️ Weekly</div>
+          <div class="pack-price">৳ 165 টাকা</div>
+        </div>
+        <div class="pack-item" onclick="selectPack(this, 'Monthly Membership', '780')">
+          <div class="pack-name">👑 Monthly</div>
+          <div class="pack-price">৳ 780 টাকা</div>
+        </div>
+        <div class="pack-item" onclick="selectPack(this, 'Level Up Pass', '160')">
+          <div class="pack-name">⚡ Level Up Pass</div>
+          <div class="pack-price">৳ 160 টাকা</div>
+        </div>
+      </div>
+    </div>
 
-        function submitOrder() {
-            const uid = document.getElementById('playerUid').value.trim();
-            const trx = document.getElementById('trxId').value.trim();
+    <!-- Step 3: Payment -->
+    <div class="card">
+      <div class="section-title">৩. পেমেন্ট মেথড সিলেক্ট করুন</div>
+      <div class="payment-grid">
+        <div class="pay-item bkash" onclick="selectPayment(this, 'bKash')">bKash</div>
+        <div class="pay-item nagad" onclick="selectPayment(this, 'Nagad')">Nagad</div>
+      </div>
 
-            if (!uid) {
-                alert('দয়া করে আপনার Free Fire UID দিন!');
-                return;
-            }
-            if (!selectedPackName) {
-                alert('দয়া করে একটি ডায়মন্ড প্যাক সিলেক্ট করুন!');
-                return;
-            }
-            if (!selectedMethod) {
-                alert('দয়া করে bKash অথবা Nagad সিলেক্ট করুন!');
-                return;
-            }
-            if (!trx) {
-                alert('দয়া করে পেমেন্টের TrxID লিখুন!');
-                return;
-            }
+      <div class="pay-info" id="payInfoBox">
+        নিচের পার্সোনাল নম্বরে <b>Send Money</b> করুন:<br>
+        নম্বর: <b style="color:#2563eb; font-size:15px;" id="payNumber">01624581629</b>
+        <button class="copy-btn" onclick="copyNumber()">কপি করুন</button>
+      </div>
 
-            // WhatsApp-এ সরাসরি অর্ডার মেসেজ পাঠানোর অপশন
-            const adminNumber = "8801XXXXXXXXX"; // এখানে আপনার হোয়াটসঅ্যাপ নম্বর বসাবেন
-            const message = `নতুন অর্ডার (FAHAD BAZAR)%0A------------------%0AUID: ${uid}%0Aপ্যাক: ${selectedPackName} (${selectedPackPrice} টাকা)%0Aপেমেন্ট: ${selectedMethod}%0ATrxID: ${trx}`;
-            
-            window.open(`https://wa.me/${adminNumber}?text=${message}`, '_blank');
-        }
-    </script>
+      <div class="input-group">
+        <input type="text" id="trxId" placeholder="পেমেন্টের TrxID বা শেষ ৪ ডিজিট লিখুন">
+      </div>
+
+      <button class="order-btn" onclick="submitOrder()">এখনই অর্ডার করুন</button>
+    </div>
+
+    <!-- Support Buttons -->
+    <div class="support-grid">
+      <a href="https://wa.me/8801624581629" target="_blank" class="sup-btn wa-btn">WhatsApp সাপোর্ট</a>
+      <a href="https://t.me/+8801624581629" target="_blank" class="sup-btn tg-btn">Telegram সাপোর্ট</a>
+    </div>
+  </div>
+
+  <script>
+    let selectedPackName = "";
+    let selectedPackPrice = "";
+    let selectedMethod = "";
+
+    function selectPack(element, name, price) {
+      document.querySelectorAll('.pack-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      selectedPackName = name;
+      selectedPackPrice = price;
+    }
+
+    function selectPayment(element, method) {
+      document.querySelectorAll('.pay-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      selectedMethod = method;
+    }
+
+    function copyNumber() {
+      const num = document.getElementById("payNumber").innerText;
+      navigator.clipboard.writeText(num);
+      alert("নম্বর কপি হয়েছে: " + num);
+    }
+
+    function submitOrder() {
+      const uid = document.getElementById("playerUid").value.trim();
+      const trx = document.getElementById("trxId").value.trim();
+
+      if (!uid) {
+        alert("দয়া করে আপনার Free Fire UID দিন!");
+        return;
+      }
+      if (!selectedPackName) {
+        alert("দয়া করে একটি ডায়মন্ড প্যাক সিলেক্ট করুন!");
+        return;
+      }
+      if (!selectedMethod) {
+        alert("দয়া করে bKash অথবা Nagad সিলেক্ট করুন!");
+        return;
+      }
+      if (!trx) {
+        alert("দয়া করে পেমেন্টের TrxID বা শেষ ৪ ডিজিট লিখুন!");
+        return;
+      }
+
+      // WhatsApp-এ সরাসরি অর্ডার মেসেজ পাঠানো
+      const adminNumber = "8801624581629";
+      const message = `নতুন অর্ডার (FAHAD BAZAR)%0A%0A` +
+                      `🎮 Player UID: ${uid}%0A` +
+                      `💎 প্যাক: ${selectedPackName} (${selectedPackPrice} টাকা)%0A` +
+                      `💳 পেমেন্ট: ${selectedMethod}%0A` +
+                      `🧾 TrxID / শেষ ৪ ডিজিট: ${trx}`;
+
+      window.open(`https://wa.me/${adminNumber}?text=${message}`, '_blank');
+    }
+  </script>
 </body>
 </html>
