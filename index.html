@@ -1,591 +1,416 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAHAD GAMES BAZAR | বিশ্বস্ত ফ্রি ফায়ার টপআপ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #1a56db;
-      --accent: #f97316;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --whatsapp: #25d366;
-      --telegram: #229ed9;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAHAD BAZAR - বিশ্বস্ত গেম শপ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #1f2937;
+            padding-bottom: 40px;
+        }
+        /* Header */
+        header {
+            background: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-box {
+            width: 38px;
+            height: 38px;
+            background: #ff5722;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+        .brand-text h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ff5722;
+            line-height: 1.1;
+        }
+        .brand-text p {
+            font-size: 11px;
+            color: #6b7280;
+        }
+        .auth-btns {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-reg {
+            padding: 6px 12px;
+            border: 1px solid #d1d5db;
+            background: #fff;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-login {
+            padding: 6px 14px;
+            border: none;
+            background: #111827;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
-    }
+        /* Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 14px;
+        }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 85px;
-      max-width: 500px;
-      margin: 0 auto;
-      box-shadow: 0 0 20px rgba(0,0,0,0.06);
-      min-height: 100vh;
-    }
+        /* Notice Bar */
+        .notice-box {
+            background: #2563eb;
+            color: #ffffff;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 14px;
+            position: relative;
+        }
 
-    /* Top Header */
-    header {
-      background: #ffffff;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid var(--border);
-    }
+        /* Hero Banner */
+        .banner {
+            background: linear-gradient(135deg, #2563eb, #1e1b4b);
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .banner h2 {
+            color: #facc15;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .banner p {
+            font-size: 13px;
+            color: #e5e7eb;
+        }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+        /* Section Title */
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #ef4444, #f97316);
-      color: #fff;
-      font-weight: 800;
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #fed7aa;
-    }
+        /* Card Box */
+        .card {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 16px;
+        }
 
-    .brand-info h1 {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ea580c;
-      line-height: 1.1;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+        /* UID Input */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .input-group input {
+            padding: 11px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #2563eb;
+        }
 
-    .verified {
-      background: #2563eb;
-      color: #fff;
-      font-size: 9px;
-      padding: 1px 4px;
-      border-radius: 50%;
-    }
+        /* Diamond Grid */
+        .diamond-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .pack-item {
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f9fafb;
+        }
+        .pack-item.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
+        }
+        .pack-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .pack-price {
+            font-size: 13px;
+            font-weight: 600;
+            color: #ff5722;
+            margin-top: 4px;
+        }
 
-    .brand-info span {
-      font-size: 10.5px;
-      color: #4b5563;
-      font-weight: 600;
-    }
+        /* Payment Methods */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .pay-item {
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .pay-item.bkash.active {
+            border-color: #e2136e;
+            background: #fdf2f8;
+            color: #e2136e;
+        }
+        .pay-item.nagad.active {
+            border-color: #f6921e;
+            background: #fff7ed;
+            color: #ea580c;
+        }
+        .pay-info {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
 
-    .auth-btns {
-      display: flex;
-      gap: 6px;
-    }
+        /* Order Button */
+        .order-btn {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+        .order-btn:active {
+            transform: scale(0.98);
+        }
 
-    .btn-reg {
-      padding: 6px 11px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      color: #111827;
-      cursor: pointer;
-    }
-
-    .btn-log {
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: none;
-      background: #111827;
-      color: #ffffff;
-      cursor: pointer;
-    }
-
-    /* Blue Notice Bar */
-    .notice-bar {
-      margin: 12px 14px;
-      background: #3b5bdb;
-      color: #ffffff;
-      padding: 11px 13px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .notice-close {
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    /* Hero Banner */
-    .hero-banner {
-      margin: 0 14px 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
-      color: #fff;
-      padding: 18px 16px;
-      position: relative;
-      box-shadow: 0 5px 15px rgba(49, 46, 129, 0.25);
-    }
-
-    .hero-banner h2 {
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 6px;
-      color: #fde047;
-    }
-
-    .hero-banner p {
-      font-size: 13px;
-      color: #e0e7ff;
-      margin-bottom: 10px;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: #ef4444;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 5px;
-    }
-
-    /* Telegram & WhatsApp Buttons */
-    .social-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 0 14px 18px;
-    }
-
-    .social-pill {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 50px;
-      padding: 6px 10px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: #111827;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    }
-
-    .s-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 17px;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-
-    .tg-color { background: #229ed9; }
-    .wa-color { background: #25d366; }
-
-    .s-info small {
-      display: block;
-      font-size: 10.5px;
-      color: #6b7280;
-      line-height: 1.1;
-    }
-
-    .s-info strong {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* Section Title */
-    .sec-title {
-      text-align: center;
-      font-size: 16.5px;
-      font-weight: 700;
-      margin: 14px 0 12px;
-      color: #1f2937;
-    }
-
-    /* Featured Products */
-    .featured-wrap {
-      padding: 0 14px;
-      margin-bottom: 18px;
-    }
-
-    .featured-card {
-      width: 130px;
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .feat-img {
-      height: 95px;
-      background: linear-gradient(135deg, #0f172a, #1d4ed8);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-    }
-
-    .feat-img span {
-      font-size: 28px;
-    }
-
-    .feat-img small {
-      background: #facc15;
-      color: #000;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-top: 4px;
-    }
-
-    .feat-name {
-      padding: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #111827;
-    }
-
-    /* FREE FIRE 3-Column Grid */
-    .ff-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 0 14px;
-      margin-bottom: 18px;
-    }
-
-    .ff-card {
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .ff-card.active {
-      border-color: #2563eb;
-    }
-
-    .ff-thumb {
-      height: 88px;
-      background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 5px;
-    }
-
-    .ff-thumb.t2 { background: linear-gradient(180deg, #60a5fa 0%, #1e40af 100%); }
-    .ff-thumb.t3 { background: linear-gradient(180deg, #34d399 0%, #047857 100%); }
-
-    .ff-thumb .icon {
-      font-size: 28px;
-      margin-bottom: 3px;
-    }
-
-    .ff-label {
-      background: #111827;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 2px;
-      letter-spacing: 0.3px;
-    }
-
-    /* Order & Packages Card */
-    .panel-box {
-      background: #fff;
-      margin: 0 14px 16px;
-      padding: 15px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
-
-    .panel-head h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: #1e3a8a;
-    }
-
-    .pack-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-
-    .pack-btn {
-      border: 1.5px solid #e5e7eb;
-      border-radius: 9px;
-      padding: 10px;
-      cursor: pointer;
-      background: #f9fafb;
-    }
-
-    .pack-btn.selected {
-      border-color: #2563eb;
-      background: #eff6ff;
-    }
-
-    .pack-btn strong {
-      display: block;
-      font-size: 13.5px;
-      color: #111827;
-    }
-
-    .pack-btn span {
-      font-size: 14px;
-      font-weight: 700;
-      color: #2563eb;
-    }
-
-    .inp-group {
-      margin-bottom: 11px;
-    }
-
-    .inp-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .inp-box {
-      width: 100%;
-      padding: 10px;
-      border: 1.5px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-
-    .pay-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .pay-tab {
-      border: 1.5px solid #d1d5db;
-      padding: 8px;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .pay-tab.active {
-      border-color: #2563eb;
-      background: #eff6ff;
-      color: #2563eb;
-    }
-
-    .num-alert {
-      background: #fef3c7;
-      border: 1px dashed #f59e0b;
-      padding: 9px 11px;
-      border-radius: 8px;
-      margin: 10px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
-
-    .btn-copy {
-      background: #111827;
-      color: #fff;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .btn-main {
-      width: 100%;
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 9px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-wa-direct {
-      width: 100%;
-      margin-top: 8px;
-      background: #25d366;
-      color: #fff;
-      border: none;
-      padding: 11px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Floating Live Chat Button */
-    .live-chat-btn {
-      position: fixed;
-      bottom: 74px;
-      right: 15px;
-      background: #2563eb;
-      color: #ffffff;
-      padding: 9px 15px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
-      z-index: 99;
-    }
-
-    /* Bottom App Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 500px;
-      background: #ffffff;
-      border-top: 1px solid #e5e7eb;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 0 8px;
-      z-index: 100;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      text-align: center;
-      color: #6b7280;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: #2563eb;
-    }
-
-    .nav-btn span {
-      display: block;
-      font-size: 18px;
-      margin-bottom: 1px;
-    }
-
-    .page-sec { display: none; }
-    .page-sec.active { display: block; }
-
-    /* Modal */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-    }
-    .modal.show { display: flex; }
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 360px;
-      border-radius: 12px;
-      padding: 16px;
-    }
-  </style>
+        /* Support Links */
+        .support-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .support-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .wa-btn { background: #16a34a; }
+        .tg-btn { background: #0284c7; }
+    </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header>
-    <div class="brand">
-      <div class="brand-logo">G</div>
-      <div class="brand-info">
-        <h1>FAHAD BAZAR <span class="verified">✓</span></h1>
-        <span>বিশ্বস্ত গেম শপ</span>
-      </div>
-    </div>
-    <div class="auth-btns" id="topAuthArea">
-      <button class="btn-reg" onclick="openModal('Register')">Register</button>
-      <button class="btn-log" onclick="openModal('Login')">Login</button>
-    </div>
-  </header>
+    <header>
+        <div class="brand">
+            <div class="logo-box">F</div>
+            <div class="brand-text">
+                <h1>FAHAD BAZAR</h1>
+                <p>বিশ্বস্ত গেম শপ</p>
+            </div>
+        </div>
+        <div class="auth-btns">
+            <button class="btn-reg" onclick="alert('রেজিস্ট্রেশন শীঘ্রই আসছে!')">Register</button>
+            <button class="btn-login" onclick="alert('লগইন শীঘ্রই আসছে!')">Login</button>
+        </div>
+    </header>
 
-  <!-- HOME SECTION -->
-  <div id="sec-home" class="page-sec active">
+    <div class="container">
+        <div class="notice-box">
+            অটোমেটিক অর্ডার কমপ্লিট হবে ২-৫ মিনিটে। দিনরাত ২৪ ঘণ্টা যেকোনো সময় অর্ডার করতে পারবেন। যেকোনো সমস্যায় WhatsApp করুন।
+        </div>
 
-    <!-- Notice Bar -->
-    <div class="notice-bar" id="topNotice">
-      <div>
-        অটোমেটিক অর্ডার কমপ্লিট হবে ১-৫ মিনিটেই। দিনরাত ২৪ ঘণ্টা যেকোনো সময় অর্ডার করতে পারবেন। যেকোনো সমস্যায় WhatsApp করুন।
-      </div>
-      <button class="notice-close" onclick="document.getElementById('topNotice').style.display='none'">✕</button>
+        <div class="banner">
+            <h2>ইউনিপিন ও UID দিয়ে সেকেন্ডেই ডায়মন্ড কিনুন নিজে নিজেই</h2>
+            <p>বাংলাদেশের সবচেয়ে দ্রুত এবং বিশ্বস্ত ফ্রি ফায়ার টপ-আপ প্ল্যাটফর্ম।</p>
+        </div>
+
+        <!-- Step 1: UID -->
+        <div class="card">
+            <div class="section-title">১. প্লেয়ার আইডি (UID) দিন</div>
+            <div class="input-group">
+                <input type="number" id="playerUid" placeholder="এখানে আপনার Free Fire UID লিখুন">
+            </div>
+        </div>
+
+        <!-- Step 2: Select Diamond -->
+        <div class="card">
+            <div class="section-title">২. ডায়মন্ড প্যাক সিলেক্ট করুন</div>
+            <div class="diamond-grid" id="packGrid">
+                <div class="pack-item" onclick="selectPack(this, '25 Diamond', 25)">
+                    <div class="pack-name">💎 25 Diamond</div>
+                    <div class="pack-price">৳ 25 টাকা</div>
+                </div>
+                <div class="pack-item" onclick="selectPack(this, '50 Diamond', 45)">
+                    <div class="pack-name">💎 50 Diamond</div>
+                    <div class="pack-price">৳ 45 টাকা</div>
+                </div>
+                <div class="pack-item" onclick="selectPack(this, '115 Diamond', 85)">
+                    <div class="pack-name">💎 115 Diamond</div>
+                    <div class="pack-price">৳ 85 টাকা</div>
+                </div>
+                <div class="pack-item" onclick="selectPack(this, '240 Diamond', 170)">
+                    <div class="pack-name">💎 240 Diamond</div>
+                    <div class="pack-price">৳ 170 টাকা</div>
+                </div>
+                <div class="pack-item" onclick="selectPack(this, '610 Diamond', 420)">
+                    <div class="pack-name">💎 610 Diamond</div>
+                    <div class="pack-price">৳ 420 টাকা</div>
+                </div>
+                <div class="pack-item" onclick="selectPack(this, 'Weekly Membership', 165)">
+                    <div class="pack-name">🎟️ Weekly</div>
+                    <div class="pack-price">৳ 165 টাকা</div>
+                </div>
+                <div class="pack-item" onclick="selectPack(this, 'Monthly Membership', 780)">
+                    <div class="pack-name">👑 Monthly</div>
+                    <div class="pack-price">৳ 780 টাকা</div>
+                </div>
+                <div class="pack-item" onclick="selectPack(this, 'Level Up Pass', 160)">
+                    <div class="pack-name">⚡ Level Up Pass</div>
+                    <div class="pack-price">৳ 160 টাকা</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Payment -->
+        <div class="card">
+            <div class="section-title">৩. পেমেন্ট মেথড সিলেক্ট করুন</div>
+            <div class="payment-grid">
+                <div class="pay-item bkash" onclick="selectPay(this, 'bKash')">bKash</div>
+                <div class="pay-item nagad" onclick="selectPay(this, 'Nagad')">Nagad</div>
+            </div>
+            
+            <div class="pay-info" id="payInfo">
+                নিচের পার্সোনাল নম্বরে <b>Send Money</b> করে নিচে ট্রানজেকশন আইডি (TrxID) দিন:<br>
+                নম্বর: <b style="color:#2563eb; font-size:15px;">01XXXXXXXXX</b>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 14px;">
+                <input type="text" id="trxId" placeholder="পেমেন্টের TrxID বা শেষ ৪ ডিজিট লিখুন">
+            </div>
+
+            <button class="order-btn" onclick="submitOrder()">এখনই অর্ডার করুন</button>
+        </div>
+
+        <!-- Support -->
+        <div class="support-box">
+            <a href="https://wa.me/8801XXXXXXXXX" target="_blank" class="support-btn wa-btn">WhatsApp সাপোর্ট</a>
+            <a href="https://t.me/username" target="_blank" class="support-btn tg-btn">Telegram চ্যানেল</a>
+        </div>
     </div>
 
-    <!-- Banner -->
-    <div class="hero-banner">
-      <h2>ইউনিপিন ও UID দিয়ে সেকেন্ডেই ডাইমন্ড কিনুন নিজে নিজেই</h2>
-      <p>স
+    <script>
+        let selectedPackName = '';
+        let selectedPackPrice = 0;
+        let selectedMethod = '';
+
+        function selectPack(el, name, price) {
+            document.querySelectorAll('.pack-item').forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+            selectedPackName = name;
+            selectedPackPrice = price;
+        }
+
+        function selectPay(el, method) {
+            document.querySelectorAll('.pay-item').forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+            selectedMethod = method;
+            document.getElementById('payInfo').style.display = 'block';
+        }
+
+        function submitOrder() {
+            const uid = document.getElementById('playerUid').value.trim();
+            const trx = document.getElementById('trxId').value.trim();
+
+            if (!uid) {
+                alert('দয়া করে আপনার Free Fire UID দিন!');
+                return;
+            }
+            if (!selectedPackName) {
+                alert('দয়া করে একটি ডায়মন্ড প্যাক সিলেক্ট করুন!');
+                return;
+            }
+            if (!selectedMethod) {
+                alert('দয়া করে bKash অথবা Nagad সিলেক্ট করুন!');
+                return;
+            }
+            if (!trx) {
+                alert('দয়া করে পেমেন্টের TrxID লিখুন!');
+                return;
+            }
+
+            // WhatsApp-এ সরাসরি অর্ডার মেসেজ পাঠানোর অপশন
+            const adminNumber = "8801XXXXXXXXX"; // এখানে আপনার হোয়াটসঅ্যাপ নম্বর বসাবেন
+            const message = `নতুন অর্ডার (FAHAD BAZAR)%0A------------------%0AUID: ${uid}%0Aপ্যাক: ${selectedPackName} (${selectedPackPrice} টাকা)%0Aপেমেন্ট: ${selectedMethod}%0ATrxID: ${trx}`;
+            
+            window.open(`https://wa.me/${adminNumber}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
