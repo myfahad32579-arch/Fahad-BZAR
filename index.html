@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
@@ -467,6 +467,79 @@
             transform: scale(0.98);
         }
 
+        /* Receipt Box */
+        .receipt-box {
+            display: none;
+            background: #ecfdf5;
+            border: 1.5px solid #34d399;
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .receipt-box.show {
+            display: block;
+        }
+
+        .receipt-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #065f46;
+            margin-bottom: 8px;
+        }
+
+        .receipt-text {
+            background: #ffffff;
+            border: 1px solid #a7f3d0;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 13px;
+            white-space: pre-line;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .receipt-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-sec {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #ffffff;
+            background: #0f172a;
+        }
+
+        /* Quick Help / FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-q {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .faq-a {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
         /* Support & Social Links */
         .support-grid {
             display: grid;
@@ -668,10 +741,34 @@
 
             <button type="button" class="submit-btn" onclick="submitOrder()">এখনই অর্ডার কনফার্ম করুন</button>
 
+            <div id="receiptBox" class="receipt-box">
+                <div class="receipt-title">✅ আপনার অর্ডার রিসিট তৈরি হয়েছে</div>
+                <div id="receiptText" class="receipt-text"></div>
+                <div class="receipt-actions">
+                    <button type="button" class="btn-sec" onclick="copyReceipt()">রিসিট কপি করুন</button>
+                </div>
+            </div>
+
             <div class="support-grid">
                 <a href="https://wa.me/8801624581629" target="_blank" class="support-btn btn-wa">WhatsApp সাপোর্ট</a>
                 <a href="https://youtube.com/@fahadhossain4?si=BavDElV7qJvA-yAa" target="_blank" class="support-btn btn-yt">YouTube চ্যানেল</a>
                 <a href="https://t.me/" target="_blank" class="support-btn btn-tg">Telegram চ্যানেল</a>
+            </div>
+        </section>
+
+        <!-- Quick Help / FAQ -->
+        <section class="card">
+            <div class="step-header">
+                <span class="step-badge">?</span>
+                <h2 class="step-title">সচরাচর জিজ্ঞাস্য (FAQ)</h2>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">ডায়মন্ড পেতে কতক্ষণ সময় লাগে?</div>
+                <div class="faq-a">সাধারণত পেমেন্ট যাচাইয়ের পর ২-৫ মিনিটের মধ্যে ডায়মন্ড ডেলিভারি দেওয়া হয়। গভীর রাতে বা ব্যস্ত সময়ে সামান্য বেশি সময় লাগতে পারে।</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">অর্ডার করার পর কী করব?</div>
+                <div class="faq-a">ফর্ম পূরণ করে সাবমিট করলে WhatsApp-এ অর্ডার মেসেজ চলে যাবে; মেসেজটি পাঠিয়ে দিলে দ্রুত প্রসেস করা হবে।</div>
             </div>
         </section>
 
@@ -686,6 +783,7 @@
         let selectedPack = '';
         let selectedPrice = 0;
         let selectedMethod = 'bKash';
+        let lastOrderText = '';
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -716,6 +814,12 @@
             showToast('নম্বর কপি হয়েছে: ' + num);
         }
 
+        function copyReceipt() {
+            if (!lastOrderText) return;
+            navigator.clipboard.writeText(lastOrderText);
+            showToast('অর্ডার রিসিট কপি হয়েছে!');
+        }
+
         function submitOrder() {
             const uid = document.getElementById('playerUid').value.trim();
             const sender = document.getElementById('senderNumber').value.trim();
@@ -738,17 +842,22 @@
                 return;
             }
 
-            const msg = `*নতুন অর্ডার - fffahadbd.com*%0A%0A` +
-                        `🎮 *Player UID:* ${uid}%0A` +
-                        `💎 *প্যাক:* ${selectedPack}%0A` +
-                        `💰 *পরিমাণ:* ৳${selectedPrice}%0A` +
-                        `💳 *মেথড:* ${selectedMethod}%0A` +
-                        `📱 *সেন্ডার নম্বর:* ${sender}%0A` +
-                        `🧾 *TrxID:* ${trx}`;
+            const plainText = `নতুন অর্ডার - fffahadbd.com\n` +
+                              `Player UID: ${uid}\n` +
+                              `প্যাক: ${selectedPack}\n` +
+                              `পরিমাণ: ৳${selectedPrice}\n` +
+                              `মেথড: ${selectedMethod}\n` +
+                              `সেন্ডার নম্বর: ${sender}\n` +
+                              `TrxID: ${trx}`;
 
+            lastOrderText = plainText;
+            document.getElementById('receiptText').innerText = plainText;
+            document.getElementById('receiptBox').classList.add('show');
+
+            const encodedMsg = encodeURIComponent(plainText);
             showToast('অর্ডার তৈরি হয়েছে! WhatsApp-এ পাঠানো হচ্ছে...');
             setTimeout(() => {
-                window.open(`https://wa.me/8801624581629?text=${msg}`, '_blank');
+                window.open(`https://wa.me/8801624581629?text=${encodedMsg}`, '_blank');
             }, 600);
         }
     </script>
